@@ -6,8 +6,8 @@ cd "$SCRIPT_DIR"
 
 GEM5_BIN="${GEM5_BIN:-gem5.opt}"
 CONFIG_SCRIPT="tlp_gem5_config.py"
-BENCHMARK="./tlp_image_bench"
-RESULTS_DIR="results_tlp"
+BENCHMARK="./daxpy"
+RESULTS_DIR="results_daxpy"
 
 mkdir -p "$RESULTS_DIR"
 

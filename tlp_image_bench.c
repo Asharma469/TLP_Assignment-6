@@ -63,8 +63,10 @@ void process_tlp(float *in, float *out, int iterations, int num_threads) {
         for (int i = 1; i < HEIGHT - 1; i++) {
             for (int j = 1; j < WIDTH - 1; j++) {
                 int idx = i * WIDTH + j;
+
+                // Tone mapping curve + 3x3 spatial filter kernel
                 float val = in[idx];
-                float tone = val / (1.0f + val);
+                float tone = val / (1.0f + val);    // Simple Reinhard tone mapping
                 float blur = (in[idx - WIDTH] + in[idx + WIDTH] +
                               in[idx - 1] + in[idx + 1] + val) * 0.2f;
                 out[idx] = tone * 0.5f + blur * 0.5f;
